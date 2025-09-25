@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ultra Hyper Bonus</title>
+<style>
+  body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:#0d0d0d;
+    color:#fff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+  }
+  .card{
+    background:linear-gradient(145deg,#111,#1c1c1c);
+    border:2px solid #00e5ff;
+    border-radius:16px;
+    padding:25px;
+    width:400px;
+    box-shadow:0 0 30px rgba(0,229,255,0.4);
+    text-align:center;
+  }
+  .title{
+    font-size:22px;
+    font-weight:bold;
+    color:#00e676;
+    margin-bottom:10px;
+  }
+  .won{
+    font-size:20px;
+    font-weight:bold;
+    color:#ffd600;
+    margin-bottom:20px;
+  }
+  .withdraw-btn{
+    width:100%;
+    padding:14px;
+    font-size:18px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(45deg,#ff3d00,#ff9100);
+    color:#fff;
+    cursor:pointer;
+    font-weight:bold;
+    margin-bottom:20px;
+    animation:pulse 1.5s infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 10px #ff9100;}
+    50%{box-shadow:0 0 25px #ff3d00;}
+    100%{box-shadow:0 0 10px #ff9100;}
+  }
+  .tasks{display:none;text-align:left;}
+  .channel{
+    background:#1a1a1a;
+    border:1px solid #333;
+    border-radius:10px;
+    padding:12px;
+    margin:8px 0;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  }
+  .join-btn{
+    background:#2196f3;
+    border:none;
+    padding:6px 14px;
+    border-radius:8px;
+    color:#fff;
+    cursor:pointer;
+    font-size:14px;
+  }
+  .join-btn.done{background:#00c853;}
+  input{
+    width:100%;
+    padding:12px;
+    border-radius:10px;
+    border:none;
+    margin-top:15px;
+    font-size:15px;
+    text-align:center;
+  }
+  .final-withdraw{
+    width:100%;
+    padding:14px;
+    margin-top:15px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(45deg,#00e676,#00c853);
+    font-size:17px;
+    font-weight:bold;
+    color:#000;
+    cursor:pointer;
+  }
+  .final-withdraw:disabled{
+    background:#444;
+    color:#999;
+    cursor:not-allowed;
+  }
+  .modal{
+    position:fixed;
+    top:0;left:0;right:0;bottom:0;
+    background:rgba(0,0,0,0.8);
+    display:none;
+    justify-content:center;
+    align-items:center;
+  }
+  .modal-content{
+    background:#111;
+    padding:25px;
+    border-radius:14px;
+    text-align:center;
+    box-shadow:0 0 20px #00e5ff;
+  }
+  .modal-content h2{color:#00e676;margin-bottom:10px;}
+  .modal-content p{color:#ccc;}
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="title">🎉 Congratulations!</div>
+    <div class="won">You Won ₹<span id="amount"></span></div>
+    <button class="withdraw-btn" id="startWithdraw">WITHDRAW</button>
+
+    <div class="tasks" id="tasks">
+      <h3>📌 Complete These Tasks</h3>
+      <div class="channel"><span>Channel 1</span><button class="join-btn" data-link="https://t.me/+nxUu-w3yNPs1OWY1">Join</button></div>
+      <div class="channel"><span>Channel 2</span><button class="join-btn" data-link="https://t.me/+xyfHXKLZalsyMmM1">Join</button></div>
+      <div class="channel"><span>Channel 3</span><button class="join-btn" data-link="https://t.me/+n1tltEGHUBllODQ1">Join</button></div>
+      <div class="channel"><span>Channel 4</span><button class="join-btn" data-link="https://t.me/+VwVCrdDmqe9lMmY1">Join</button></div>
+      <div class="channel"><span>Channel 5</span><button class="join-btn" data-link="https://t.me/+9eMHIKzz0tYyNDY1">Join</button></div>
+      <div class="channel"><span>Channel 6</span><button class="join-btn" data-link="https://t.me/+uO1wWSYzFZk2NzA1">Join</button></div>
+      <div class="channel"><span>Channel 7</span><button class="join-btn" data-link="https://t.me/addlist/nQsJn98hEi04Y2E1">Join</button></div>
+      <div class="channel"><span>Channel 8</span><button class="join-btn" data-link="https://t.me/+GM-rHbUizrg5YzQ9">Join</button></div>
+      <div class="channel"><span>Channel 9</span><button class="join-btn" data-link="https://t.me/+fi5WNl9lVG5mNDNl">Join</button></div>
+
+      <input type="text" id="upi" placeholder="Enter Your UPI ID">
+      <button class="final-withdraw" id="finalWithdraw" disabled>Confirm Withdrawal</button>
+    </div>
+  </div>
+
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <h2>✅ Withdrawal Successful</h2>
+      <p>Please wait 2–4 hours for processing.</p>
+    </div>
+  </div>
+
+<script>
+  const prizes=[20,30,40,50,60,90,100,179,200,270,500];
+  document.getElementById('amount').textContent=prizes[Math.floor(Math.random()*prizes.length)];
+
+  const startBtn=document.getElementById('startWithdraw');
+  const tasks=document.getElementById('tasks');
+  const joinBtns=document.querySelectorAll('.join-btn');
+  const upi=document.getElementById('upi');
+  const finalBtn=document.getElementById('finalWithdraw');
+  const modal=document.getElementById('modal');
+
+  let joined={};
+  joinBtns.forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      window.open(btn.dataset.link,'_blank');
+      btn.classList.add('done');
+      btn.textContent='✓ Joined';
+      joined[btn.dataset.link]=true;
+      checkAll();
+    });
+  });
+
+  upi.addEventListener('input',checkAll);
+
+  function checkAll(){
+    const allJoined=[...joinBtns].every(b=>joined[b.dataset.link]);
+    const validUpi=upi.value.includes('@');
+    finalBtn.disabled=!(allJoined && validUpi);
+  }
+
+  startBtn.addEventListener('click',()=>{
+    tasks.style.display='block';
+    startBtn.style.display='none';
+  });
+
+  finalBtn.addEventListener('click',()=>{
+    modal.style.display='flex';
+  });
+</script>
+</body>
+  </html>
